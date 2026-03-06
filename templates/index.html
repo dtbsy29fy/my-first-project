@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>名刺OCR管理システム</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span>📇</span>
+  <h1>名刺OCR管理システム</h1>
+  <small style="opacity:.75">powered by Claude</small>
+</header>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text">AI が名刺を読み取り中…</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h2 id="modal-title">名刺を編集</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>氏名</label>
+        <input type="text" id="field-name" placeholder="山田 太郎" />
+      </div>
+      <div class="form-group">
+        <label>役職</label>
+        <input type="text" id="field-title" placeholder="代表取締役" />
+      </div>
+      <div class="form-group full">
+        <label>会社名</label>
+        <input type="text" id="field-company" placeholder="株式会社サンプル" />
+      </div>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" id="field-email" placeholder="taro@example.com" />
+      </div>
+      <div class="form-group">
+        <label>電話番号</label>
+        <input type="text" id="field-phone" placeholder="03-1234-5678" />
+      </div>
+      <div class="form-group full">
+        <label>住所</label>
+        <input type="text" id="field-address" placeholder="東京都渋谷区…" />
+      </div>
+      <div class="form-group full">
+        <label>ウェブサイト</label>
+        <input type="text" id="field-website" placeholder="https://example.com" />
+      </div>
+      <div class="form-group full">
+        <label>メモ</label>
+        <textarea id="field-notes" placeholder="自由記入欄"></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modal-cancel">キャンセル</button>
+      <button class="btn btn-primary" id="modal-save">💾 保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- UPLOAD AREA -->
+  <div class="upload-area" id="upload-area">
+    <div class="upload-icon">📤</div>
+    <strong>名刺画像をドラッグ＆ドロップ</strong>
+    <p>または クリックしてファイルを選択（JPG / PNG / GIF / WebP）</p>
+    <input type="file" id="file-input" accept="image/*" hidden />
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="氏名・会社名・メール・電話で検索…" />
+    </div>
+    <button class="btn btn-success" id="btn-export">📥 CSV エクスポート</button>
+  </div>
+
+  <!-- CARDS SECTION -->
+  <div class="section-header">
+    <h2>登録済み名刺</h2>
+    <span class="count-badge" id="count-badge">0</span>
+  </div>
+
+  <div class="cards-grid" id="cards-grid">
+    <!-- カードはJSで描画 -->
+  </div>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
